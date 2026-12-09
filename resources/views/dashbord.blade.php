@@ -51,6 +51,18 @@
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
         }
         .bloc h3 { margin-bottom: 16px; }
+        .catalogue { margin-bottom: 20px; }
+        .catalogue a {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 9px 14px;
+            border-radius: 6px;
+            background: #1e40af;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .catalogue a:hover { background: #1e3a8a; }
         table { width: 100%; border-collapse: collapse; font-size: 14px; }
         th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e2e8f0; }
         th { color: #64748b; font-weight: normal; }
@@ -101,6 +113,12 @@
                 <h2 style="font-size:16px; color:#16a34a">Actif</h2>
             </div>
         </div>
+
+        <section class="bloc catalogue" aria-labelledby="catalogue-titre">
+            <h3 id="catalogue-titre">Catalogue</h3>
+            <p>Consultez et gérez les produits et leurs catégories.</p>
+            <a href="{{ route('produits.index') }}">Ouvrir le catalogue</a>
+        </section>
 
         <div class="bloc">
             <h3>Mes informations</h3>

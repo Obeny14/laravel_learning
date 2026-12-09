@@ -10,16 +10,14 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Compte local pour le cours. Le cast hashed du modèle User hache le mot de passe.
+        User::query()->firstOrCreate(
+            ['email' => 'test@example.com'],
+            ['name' => 'Compte de démonstration', 'password' => 'password'],
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        $this->call(CatalogueSeeder::class);
     }
 }
